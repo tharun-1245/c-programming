@@ -1,0 +1,38 @@
+#include <stdio.h>
+
+typedef struct {
+    int id;
+    double area_sq_m;
+    double depth_m;
+    int traffic_level; // 1 = low, 2 = medium, 3 = high
+} RoadDefect;
+
+double calculate_priority(RoadDefect d) {
+    double volume = d.area_sq_m * d.depth_m;
+    return volume * d.traffic_level;
+}
+
+int main(void) {
+    RoadDefect defect;
+    const double density_kg_per_m3 = 2300.0; // typical compacted asphalt estimate
+
+    printf("Enter defect ID: ");
+    if (scanf("%d", &defect.id) != 1) return 1;
+
+    printf("Enter area (sq meters) and depth (meters): ");
+    if (scanf("%lf %lf", &defect.area_sq_m, &defect.depth_m) != 2) return 1;
+
+    printf("Enter traffic level (1=low, 2=medium, 3=high): ");
+    if (scanf("%d", &defect.traffic_level) != 1) return 1;
+
+    double volume_m3 = defect.area_sq_m * defect.depth_m;
+    double estimated_tonnes = (volume_m3 * density_kg_per_m3) / 1000.0;
+    double priority = calculate_priority(defect);
+
+    printf("\nDefect #%d Summary:\n", defect.id);
+    printf("  Volume: %.3f m^3\n", volume_m3);
+    printf("  Estimated mix needed: %.2f tonnes\n", estimated_tonnes);
+    printf("  Priority score: %.2f\n", priority);
+
+    return 0;
+}
